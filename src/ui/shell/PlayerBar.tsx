@@ -140,7 +140,12 @@ export function PlayerBar(): JSX.Element {
 
   // 歌词数据：换曲目重新拉取；全屏播放页消费（共享 useLyrics hook）
   const trackRef = state.playback.current?.track_ref;
-  const { lines: lyrics, loading: lyricsLoading } = useLyrics(trackRef);
+  const {
+    lines: lyrics,
+    meta: lyricsMeta,
+    loading: lyricsLoading,
+    applyResult: applyLyricsResult,
+  } = useLyrics(trackRef);
 
   const playback = state.playback;
   const current = playback.current;
@@ -413,7 +418,9 @@ export function PlayerBar(): JSX.Element {
           playback={playback}
           nameOf={nameOf}
           lines={lyrics}
+          lyricsMeta={lyricsMeta}
           lyricsLoading={lyricsLoading}
+          onLyricsApplied={applyLyricsResult}
           onClose={() => setFullscreenOpen(false)}
         />
       )}
