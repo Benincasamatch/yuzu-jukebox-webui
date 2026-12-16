@@ -154,6 +154,10 @@ export interface ListenersChanged {
 export interface RadioChanged {
   radio: RadioState | null;
 }
+export interface LyricsChanged {
+  track_ref: string;
+  updated_at: number;
+}
 export interface RoomJoined {
   room_id: string;
 }
